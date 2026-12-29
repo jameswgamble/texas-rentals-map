@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Texas Rentals Map — Mobile</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Texas Rentals Map</h1>
+    <div id="kind-controls" class="grid two" role="group" aria-label="Show listings"></div>
+    <div id="mode-controls" class="grid three" role="group" aria-label="Show area"></div>
+  </header>
+  <main>
+    <section class="summary" aria-live="polite">
+      <p id="stats"></p>
+      <p id="mode-note" class="muted" hidden></p>
+      <p id="error" hidden role="alert"></p>
+    </section>
+    <section class="layers" aria-label="Map layers">
+      <div class="grid three">
+        <button type="button" id="toggle-iso" aria-pressed="true">90-min Teacup outline</button>
+        <button type="button" id="toggle-astro" aria-pressed="true">Astro lines</button>
+        <button type="button" id="toggle-area" aria-pressed="false">Area Snapshot</button>
+      </div>
+      <div id="area-controls" hidden>
+        <div id="metrics" class="grid three" role="group" aria-label="Area Snapshot metric"></div>
+        <div id="area-legend" class="area-legend"></div>
+      </div>
+    </section>
+    <section id="map-wrap" aria-label="Map">
+      <div id="map"></div>
+      <div id="detail" role="region" aria-label="Selected details" hidden></div>
+    </section>
+    <section class="legends">
+      <div id="tab-legend" class="tab-legend"></div>
+      <div id="astro-legend" hidden>
+        <p class="muted small">Astro lines: green = supportive, amber = career, red dashed = caution.</p>
+        <ul id="astro-list"></ul>
+      </div>
+    </section>
+    <section class="results">
+      <div class="result-head">
+        <h2 id="list-title">Rentals by drive time from Teacup</h2>
+        <p class="muted small">Shortest drive first. Some homes appear on more than one sheet tab.</p>
+        <button type="button" id="show-counties" hidden>Show all 17 snapshot counties</button>
+      </div>
+      <div id="cards"></div>
+      <button type="button" id="more" class="wide" hidden></button>
+    </section>
+    <footer>
+      <p id="area-description"></p>
+      <p>Drive times and road miles are from Teacup Mountain, calculated with OSRM / OpenStreetMap without live traffic. n/a means no route was returned.</p>
+      <p>The purple 90-minute Teacup outline combines Valhalla driving isochrones, because the free Valhalla service limits a single isochrone to 60 minutes. Near the boundary it can differ slightly from the OSRM drive times, which decide which listings appear.</p>
+      <p>Astro scores come from the saved Astro listings or are labeled as the score for that listing's city area. Central Texas and broader Texas scores use different scales.</p>
+    </footer>
+  </main>
+  <noscript><p>This map requires JavaScript.</p></noscript>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

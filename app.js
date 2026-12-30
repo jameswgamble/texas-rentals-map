@@ -267,7 +267,8 @@ function renderDetail(){
     add((l.bb||"Beds/baths n/a")+" · "+(l.lot||"Lot n/a"));
     add("From Teacup: ",el("strong","",driveText(l)));
     add("Astro score: "+(l.astro||"n/a"));
-    add("Flood zone: "+(l.fz?"Zone "+l.fz+(l.sfha?" (high flood risk)":""):"n/a"));
+    add("Flood zone: "+(l.fz?"Zone "+l.fz+(l.sfha?" (high flood risk)":""):"n/a")); if(l.notes)add(el("strong","",l.notes));
+    if(l.details)add(l.details);
     const actions=el("div","actions");
     if(l.url){const a=link(l.url,"View listing");if(a)actions.append(a);}
     actions.append(link("https://www.google.com/maps/search/?api=1&query="+l.lat+","+l.lng,"Google Maps"));
